@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import { CONTACT_EMAIL } from '../../data/contacts'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { useSectionReveal } from '../../hooks/useSectionReveal'
 import { ScrambleText } from '../ui/ScrambleText'
@@ -20,9 +21,12 @@ export function ContactFooter({ content }: ContactFooterProps) {
           <h2 className="contact-title" id="contact-title" data-reveal>{content.title}</h2>
           <div className="contact-bottom" data-reveal>
             <p>{content.description}</p>
-            <a className="button button-primary contact-cta" href="mailto:?subject=Project%20inquiry">
-              <ScrambleText>{content.action}</ScrambleText><ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            <div className="contact-actions">
+              <a className="button button-primary contact-cta" href={`mailto:${CONTACT_EMAIL}?subject=Project%20inquiry`}>
+                <ScrambleText>{content.action}</ScrambleText><ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+              <span className="contact-email">{CONTACT_EMAIL}</span>
+            </div>
           </div>
           <p className="contact-availability mono-label" data-reveal>
             <span className="status-dot" />{content.availability}

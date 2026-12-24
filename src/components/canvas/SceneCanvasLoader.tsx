@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type RefObject } from 'react'
 import type { ShaderControls } from '../../data/shaderControls'
+import { SceneErrorBoundary } from './SceneErrorBoundary'
 
 const SceneCanvas = lazy(() =>
   import('./SceneCanvas').then((module) => ({ default: module.SceneCanvas })),
@@ -27,8 +28,10 @@ export function SceneCanvasLoader(props: SceneCanvasLoaderProps) {
   if (!enabled) return null
 
   return (
-    <Suspense fallback={null}>
-      <SceneCanvas {...props} />
-    </Suspense>
+    <SceneErrorBoundary fallback={null}>
+      <Suspense fallback={null}>
+        <SceneCanvas {...props} />
+      </Suspense>
+    </SceneErrorBoundary>
   )
 }

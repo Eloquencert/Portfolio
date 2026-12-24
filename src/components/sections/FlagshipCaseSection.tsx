@@ -1,5 +1,6 @@
 import type { PointerEvent, RefObject } from 'react'
-import { ArrowDownRight, ArrowUpRight, Check, Circle } from 'lucide-react'
+import { ArrowUpRight, Check, Circle } from 'lucide-react'
+import { DELOX_REPO_URL } from '../../data/contacts'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { useSectionReveal } from '../../hooks/useSectionReveal'
 import { webglPointerState } from '../../hooks/webglState'
@@ -53,7 +54,6 @@ export function FlagshipCaseSection({ content, canvasTargetRef }: FlagshipCaseSe
                 <span className="mono-label">PROJECT / 04</span>
                 <h3>{content.previewTitle}</h3>
               </div>
-              <button type="button" className="preview-add-button" aria-label={content.addTaskLabel}>+</button>
             </div>
             <div className="kanban-columns">
               {content.previewColumns.map((column, index) => (
@@ -116,9 +116,8 @@ export function FlagshipCaseSection({ content, canvasTargetRef }: FlagshipCaseSe
             {content.stack.map((tag) => <span className="tag mono-label" key={tag}>{tag}</span>)}
           </div>
         </div>
-        <a className="case-more-link mono-label" href="#contact" data-reveal>
-          <ScrambleText>{content.action}</ScrambleText><ArrowDownRight size={17} aria-hidden="true" />
-          <ArrowUpRight className="case-link-arrow" size={17} aria-hidden="true" />
+        <a className="case-more-link mono-label" href={DELOX_REPO_URL} target="_blank" rel="noreferrer" data-reveal>
+          <ScrambleText>{content.action}</ScrambleText><ArrowUpRight size={17} aria-hidden="true" />
         </a>
       </div>
     </section>

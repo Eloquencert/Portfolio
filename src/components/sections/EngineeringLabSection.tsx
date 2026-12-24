@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { ArrowUpRight, Power } from 'lucide-react'
+import { Power } from 'lucide-react'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import type { ShaderControls } from '../../data/shaderControls'
 import { useSectionReveal } from '../../hooks/useSectionReveal'
@@ -130,9 +130,6 @@ export function EngineeringLabSection({
                 <span className="mono-label">{content.interactionLabel} / 001</span>
                 <h3>{content.previewTitle}</h3>
                 <p>{content.previewBody}</p>
-                <button className="lab-demo-button" type="button">
-                  {content.previewAction}<ArrowUpRight size={14} aria-hidden="true" />
-                </button>
               </div>
               <span className="lab-preview-symbol" aria-hidden="true">↗</span>
             </div>

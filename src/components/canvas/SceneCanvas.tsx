@@ -10,6 +10,8 @@ import type { ShaderControls } from '../../data/shaderControls'
 import { scrollState } from '../../hooks/scrollState'
 import { webglPointerState } from '../../hooks/webglState'
 
+const ENVIRONMENT_MAP_URL = `${import.meta.env.BASE_URL}hdri/potsdamer_platz_1k.hdr`
+
 interface SceneCanvasProps {
   heroTargetRef: RefObject<HTMLDivElement | null>
   casePreviewRef: RefObject<HTMLDivElement | null>
@@ -111,7 +113,7 @@ export function SceneCanvas({ heroTargetRef, casePreviewRef, controls }: SceneCa
             <directionalLight position={[-250, 300, 400]} intensity={2.2} />
             <pointLight position={[300, -100, 260]} color="#ccff00" intensity={22} distance={900} />
             <Suspense fallback={null}>
-              <Environment preset="city" environmentIntensity={0.75} />
+              <Environment files={ENVIRONMENT_MAP_URL} environmentIntensity={0.75} />
             </Suspense>
             <HeroArtifact targetRef={heroTargetRef} />
             <KineticRibbon

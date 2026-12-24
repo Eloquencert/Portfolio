@@ -809,15 +809,6 @@
   font: 600 clamp(1.2rem, 2vw, 1.65rem)/1.1 var(--font-display);
 }
 
-.preview-add-button {
-  width: 32px;
-  height: 32px;
-  border: 1px solid #414145;
-  color: var(--color-acid);
-  background: transparent;
-  font-size: 1.25rem;
-}
-
 .kanban-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1025,18 +1016,6 @@
   padding-block: 0.8rem;
   color: var(--color-acid);
   font-size: 0.62rem;
-}
-
-.case-link-arrow {
-  display: none;
-}
-
-.case-more-link:hover .case-link-arrow {
-  display: block;
-}
-
-.case-more-link:hover > svg:first-of-type {
-  display: none;
 }
 
 .lab-section {
@@ -1259,24 +1238,6 @@
   line-height: 1.65;
 }
 
-.lab-demo-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-top: 1.35rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid rgb(204 255 0 / 50%);
-  color: var(--color-acid);
-  background: rgb(204 255 0 / calc(var(--lab-intensity) * 10%));
-  font: 500 0.54rem/1 var(--font-mono);
-  letter-spacing: 0.06em;
-  transition: transform 180ms ease, background 180ms ease;
-}
-
-.lab-demo-button:hover {
-  transform: translate(3px, -3px);
-}
-
 .lab-preview-symbol {
   position: absolute;
   right: 9%;
@@ -1327,8 +1288,19 @@
   line-height: 1.8;
 }
 
-.contact-cta {
+.contact-actions {
+  display: flex;
   flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.contact-email {
+  color: var(--color-copy);
+  font: 500 0.875rem/1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+  user-select: all;
 }
 
 .contact-availability {
@@ -1732,6 +1704,7 @@
     font-size: clamp(3rem, 14vw, 4.5rem);
   }
 
+  .contact-actions,
   .contact-cta {
     width: 100%;
   }

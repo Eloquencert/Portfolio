@@ -55,7 +55,6 @@ export interface PortfolioContent {
     previewTitle: string
     previewColumns: string[]
     previewTasks: string[]
-    addTaskLabel: string
     featuresLabel: string
     taskPrefix: string
     normalPriority: string
@@ -83,7 +82,6 @@ export interface PortfolioContent {
     previewLabel: string
     previewTitle: string
     previewBody: string
-    previewAction: string
     status: string
     enabled: string
     paused: string
@@ -187,13 +185,12 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       previewTitle: 'Маркетинг сайту',
       previewColumns: ['ДО ВИКОНАННЯ', 'У РОБОТІ', 'ГОТОВО'],
       previewTasks: ['Підготувати структуру сторінки', 'Узгодити візуальний напрям', 'Описати аудиторії'],
-      addTaskLabel: 'Додати задачу',
       featuresLabel: 'КЛЮЧОВІ МОЖЛИВОСТІ',
       taskPrefix: 'ЗАДАЧА',
       normalPriority: 'ЗВИЧАЙНИЙ',
       highPriority: 'ВИСОКИЙ',
       shippedLabel: 'ВИКОНАНО',
-      action: 'ПЕРЕГЛЯНУТИ СТРУКТУРУ КЕЙСУ',
+      action: 'КОД DELOX НА GITHUB',
     },
     lab: {
       eyebrow: '03 / INTERACTIVE MICRO-LAB',
@@ -216,7 +213,6 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       previewLabel: 'LIVE PREVIEW / 001',
       previewTitle: 'Менше тертя. Більше потоку.',
       previewBody: 'Спробуй керувати ефектом — інтерфейс реагує на твої налаштування.',
-      previewAction: 'ТЕСТОВА ДІЯ',
       status: 'СИСТЕМА ГОТОВА',
       enabled: 'УВІМКНЕНО',
       paused: 'ПАУЗА',
@@ -319,13 +315,12 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       previewTitle: 'Website marketing',
       previewColumns: ['TO DO', 'IN PROGRESS', 'DONE'],
       previewTasks: ['Draft page structure', 'Align visual direction', 'Describe audiences'],
-      addTaskLabel: 'Add task',
       featuresLabel: 'CORE CAPABILITIES',
       taskPrefix: 'TASK',
       normalPriority: 'NORMAL',
       highPriority: 'HIGH',
       shippedLabel: 'SHIPPED',
-      action: 'EXPLORE THE CASE STRUCTURE',
+      action: 'VIEW DELOX CODE ON GITHUB',
     },
     lab: {
       eyebrow: '03 / INTERACTIVE MICRO-LAB',
@@ -348,7 +343,6 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       previewLabel: 'LIVE PREVIEW / 001',
       previewTitle: 'Less friction. More flow.',
       previewBody: 'Try adjusting the effect — the interface responds to your settings.',
-      previewAction: 'TEST ACTION',
       status: 'SYSTEM READY',
       enabled: 'ENABLED',
       paused: 'PAUSED',
