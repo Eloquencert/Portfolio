@@ -1,20 +1,21 @@
 import { useLayoutEffect, useRef } from 'react'
 import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react'
-import type { RefObject } from 'react'
 import gsap from 'gsap'
 import type { PortfolioContent } from '../../data/portfolioContent'
+import { useHeroParallax } from '../../hooks/useHeroParallax'
+import { HeroVisual } from '../canvas/HeroVisual'
 import { ScrambleText } from '../ui/ScrambleText'
 import { SocialLinks } from '../ui/SocialLinks'
 
 interface HeroSectionProps {
   name: string
   content: PortfolioContent['hero']
-  canvasTargetRef: RefObject<HTMLDivElement | null>
 }
 
-export function HeroSection({ name, content, canvasTargetRef }: HeroSectionProps) {
+export function HeroSection({ name, content }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const headlineRef = useRef<HTMLHeadingElement>(null)
+  useHeroParallax(sectionRef)
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -38,9 +39,10 @@ export function HeroSection({ name, content, canvasTargetRef }: HeroSectionProps
   }, [])
 
   return (
-    <section className="hero-section grid-bg" id="top" ref={sectionRef} aria-labelledby="hero-title">
+    <section className="hero-section" id="top" ref={sectionRef} aria-labelledby="hero-title">
+      <div className="hero-grid grid-bg" data-parallax="90" />
       <div className="hero-layout page-container">
-        <div className="hero-copy">
+        <div className="hero-copy" data-parallax="32">
           <p className="hero-name" data-hero-reveal>{name}</p>
           <p className="eyebrow hero-eyebrow" data-hero-reveal>
             <span className="eyebrow-mark">✳</span>{content.eyebrow}
@@ -70,49 +72,16 @@ export function HeroSection({ name, content, canvasTargetRef }: HeroSectionProps
           </div>
         </div>
 
-        <div className="hero-artifact-column" data-hero-reveal>
-          <div
-            className="hero-artifact-slot"
-            ref={canvasTargetRef}
-            data-webgl-target="hero"
-            aria-label={content.visualLabel}
-          >
-            <div className="hero-orbit orbit-one" />
-            <div className="hero-orbit orbit-two" />
-            <div className="hero-graphic">
-              <div className="graphic-backplate" />
-              <div className="graphic-panel panel-back">
-                <span className="mono-label">FLOW / 02</span>
-                <span className="mini-line line-long" />
-                <span className="mini-line" />
-                <span className="mini-line line-short" />
-              </div>
-              <div className="graphic-panel panel-front">
-                <div className="panel-topline"><span>DELOX</span><span>●●●</span></div>
-                <div className="panel-board">
-                  <div className="panel-column">
-                    <i /><i /><i />
-                  </div>
-                  <div className="panel-column active-column">
-                    <i /><i />
-                  </div>
-                  <div className="panel-column">
-                    <i /><i /><i />
-                  </div>
-                </div>
-              </div>
-              <span className="graphic-cross cross-one">+</span>
-              <span className="graphic-cross cross-two">+</span>
-              <span className="graphic-index mono-label">FIG. 001 / PRODUCT SYSTEM</span>
-            </div>
-            <span className="artifact-label mono-label">{content.visualLabel}</span>
-          </div>
+        <div className="hero-artifact-column" data-parallax="-56">
+          <div data-hero-reveal>
+          <HeroVisual label={content.visualLabel} layers={content.visualLayers} />
           <div className="hero-visual-meta">
             <span className="mono-label">{content.visualCaption}</span>
             <MoveUpRight size={17} aria-hidden="true" />
           </div>
           <div className="hero-tags">
             {content.visualTags.map((tag) => <span className="mono-label" key={tag}>{tag}</span>)}
+          </div>
           </div>
         </div>
       </div>

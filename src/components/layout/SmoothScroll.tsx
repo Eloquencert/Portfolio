@@ -3,7 +3,6 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { registerLenis } from '../../hooks/scrollLock'
-import { scrollState } from '../../hooks/scrollState'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -20,24 +19,18 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       autoRaf: false,
     })
 
-    const updateScrollState = ({ progress, velocity }: { progress: number; velocity: number }) => {
-      scrollState.progress = progress
-      scrollState.velocity = velocity
-      ScrollTrigger.update()
-    }
     const tick = (time: number) => lenis.raf(time * 1000)
 
     registerLenis(lenis)
-    lenis.on('scroll', updateScrollState)
+    lenis.on('scroll', ScrollTrigger.update)
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
 
     return () => {
-      lenis.off('scroll', updateScrollState)
+      lenis.off('scroll', ScrollTrigger.update)
       gsap.ticker.remove(tick)
       registerLenis(null)
       lenis.destroy()
-      scrollState.velocity = 0
     }
   }, [])
 

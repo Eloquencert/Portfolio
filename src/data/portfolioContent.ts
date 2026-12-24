@@ -37,6 +37,7 @@ export interface PortfolioContent {
     location: string
     visualLabel: string
     visualCaption: string
+    visualLayers: string[]
     visualTags: string[]
   }
   about: {
@@ -140,9 +141,10 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       primaryAction: 'Переглянути Delox',
       secondaryAction: 'Обговорити проєкт',
       location: 'ПРАЦЮЮ ВІДДАЛЕНО · УКРАЇНА',
-      visualLabel: 'ІНТЕРФЕЙС У РУСІ',
-      visualCaption: 'СИСТЕМА, ЩО ДОПОМАГАЄ ДІЯТИ',
-      visualTags: ['REACT', 'TYPESCRIPT', 'DESIGN SYSTEM'],
+      visualLabel: 'Три шари продукту: інтерфейс, API і дані',
+      visualCaption: 'ОДИН ПРОДУКТ, ТРИ ШАРИ',
+      visualLayers: ['UI', 'API', 'ДАНІ'],
+      visualTags: ['REACT', 'LARAVEL / NODE.JS', 'POSTGRESQL'],
     },
     about: {
       eyebrow: '01 / ПІДХІД ТА ІНСТРУМЕНТИ',
@@ -280,9 +282,10 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       primaryAction: 'Explore Delox',
       secondaryAction: 'Discuss a project',
       location: 'WORKING REMOTELY · UKRAINE',
-      visualLabel: 'INTERFACE IN MOTION',
-      visualCaption: 'A SYSTEM THAT HELPS YOU MOVE',
-      visualTags: ['REACT', 'TYPESCRIPT', 'DESIGN SYSTEM'],
+      visualLabel: 'Three layers of a product: interface, API and data',
+      visualCaption: 'ONE PRODUCT, THREE LAYERS',
+      visualLayers: ['UI', 'API', 'DATA'],
+      visualTags: ['REACT', 'LARAVEL / NODE.JS', 'POSTGRESQL'],
     },
     about: {
       eyebrow: '01 / APPROACH & TOOLKIT',

@@ -1,23 +1,15 @@
-import type { PointerEvent, RefObject } from 'react'
 import { ArrowUpRight, Check, Circle } from 'lucide-react'
 import { DELOX_REPO_URL } from '../../data/contacts'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { useSectionReveal } from '../../hooks/useSectionReveal'
-import { webglPointerState } from '../../hooks/webglState'
 import { ScrambleText } from '../ui/ScrambleText'
 
 interface FlagshipCaseSectionProps {
   content: PortfolioContent['caseStudy']
-  canvasTargetRef: RefObject<HTMLDivElement | null>
 }
 
-export function FlagshipCaseSection({ content, canvasTargetRef }: FlagshipCaseSectionProps) {
+export function FlagshipCaseSection({ content }: FlagshipCaseSectionProps) {
   const sectionRef = useSectionReveal<HTMLElement>()
-  const updatePointer = (event: PointerEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect()
-    webglPointerState.mouseX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width))
-    webglPointerState.mouseY = 1 - Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height))
-  }
 
   return (
     <section className="section-block case-section" id="work" ref={sectionRef} aria-labelledby="case-title">
@@ -35,13 +27,8 @@ export function FlagshipCaseSection({ content, canvasTargetRef }: FlagshipCaseSe
 
         <div
           className="case-preview-stage"
-          data-webgl-target="delox-preview"
-          ref={canvasTargetRef}
           data-reveal
           aria-label={content.previewLabel}
-          onPointerEnter={() => { webglPointerState.hover = 1 }}
-          onPointerMove={updatePointer}
-          onPointerLeave={() => { webglPointerState.hover = 0 }}
         >
           <div className="preview-toolbar">
             <span className="preview-brand"><span className="delox-mark">D</span> DELOX</span>

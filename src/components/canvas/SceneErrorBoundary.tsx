@@ -3,6 +3,7 @@ import { Component, type ReactNode } from 'react'
 interface SceneErrorBoundaryProps {
   children: ReactNode
   fallback: ReactNode
+  onError: () => void
 }
 
 interface SceneErrorBoundaryState {
@@ -15,6 +16,10 @@ export class SceneErrorBoundary extends Component<SceneErrorBoundaryProps, Scene
 
   static getDerivedStateFromError(): SceneErrorBoundaryState {
     return { hasError: true }
+  }
+
+  componentDidCatch() {
+    this.props.onError()
   }
 
   render() {

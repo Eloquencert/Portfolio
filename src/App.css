@@ -2,28 +2,6 @@
   min-height: 100vh;
 }
 
-.scene-canvas {
-  position: fixed;
-  z-index: 4;
-  inset: 0;
-  overflow: hidden;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.scene-canvas > div,
-.scene-canvas canvas {
-  width: 100% !important;
-  height: 100% !important;
-  pointer-events: none !important;
-}
-
-.webgl-ready .hero-graphic {
-  opacity: 0;
-  transition: opacity 350ms ease;
-}
-
 .site-shell {
   overflow: clip;
   width: 100%;
@@ -478,8 +456,15 @@
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--line);
+  overflow: clip;
   isolation: isolate;
   scroll-margin-top: 200px;
+}
+
+.hero-grid {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
 }
 
 .hero-section::before {
@@ -663,9 +648,7 @@
 
 .hero-artifact-slot {
   position: relative;
-  display: grid;
-  min-height: clamp(350px, 40vw, 540px);
-  place-items: center;
+  aspect-ratio: 1130 / 1062;
   overflow: hidden;
   border: 1px solid rgb(255 255 255 / 8%);
   background:
@@ -696,7 +679,6 @@
   border-width: 0 1px 1px 0;
 }
 
-.hero-orbit,
 .lab-preview-orbit {
   position: absolute;
   top: 50%;
@@ -707,153 +689,65 @@
   pointer-events: none;
 }
 
-.hero-orbit.orbit-one {
-  width: 82%;
-  height: 48%;
-}
-
-.hero-orbit.orbit-two {
-  width: 64%;
-  height: 80%;
-  transform: translate(-50%, -50%) rotate(54deg);
-}
-
-.hero-graphic {
-  position: relative;
-  width: min(88%, 440px);
-  aspect-ratio: 1.06;
-  perspective: 900px;
-}
-
-.graphic-backplate {
+.layers-poster,
+.layers-canvas {
   position: absolute;
-  inset: 13% 14%;
-  border: 1px solid rgb(204 255 0 / 48%);
-  background: linear-gradient(140deg, rgb(204 255 0 / 12%), transparent 62%);
-  transform: rotate(-12deg) skewY(4deg);
-  box-shadow: 14px 14px 0 rgb(204 255 0 / 7%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 300ms ease;
 }
 
-.graphic-panel {
+.layers-canvas,
+.is-scene-ready .layers-poster {
+  opacity: 0;
+}
+
+.is-scene-ready .layers-canvas {
+  opacity: 1;
+}
+
+/* The scene keeps these two variables on the plate corners; the defaults match the poster. */
+.layer-label {
   position: absolute;
-  border: 1px solid #39393b;
-  background: #111113;
-  box-shadow: 12px 12px 0 rgb(0 0 0 / 42%);
-}
-
-.panel-back {
-  top: 11%;
-  right: 2%;
-  width: 43%;
-  height: 32%;
-  padding: 1rem;
-  color: var(--color-muted);
-  transform: rotate(9deg);
-}
-
-.panel-back .mono-label {
-  font-size: 0.48rem;
-}
-
-.mini-line {
-  display: block;
-  width: 74%;
-  height: 4px;
-  margin-top: 11px;
-  background: #343438;
-}
-
-.mini-line.line-long {
-  width: 94%;
-  margin-top: 21px;
-  background: var(--color-acid);
-}
-
-.mini-line.line-short {
-  width: 48%;
-}
-
-.panel-front {
-  top: 28%;
-  left: 6%;
-  width: 76%;
-  height: 54%;
-  padding: 1rem;
-  transform: rotateY(-12deg) rotateX(5deg) rotateZ(-5deg);
-}
-
-.panel-topline {
-  display: flex;
-  justify-content: space-between;
+  inset: 0;
   color: var(--color-copy);
-  font: 700 0.58rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 500 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  transform: translateY(var(--label-y));
 }
 
-.panel-topline span:last-child {
-  color: var(--color-acid);
-  letter-spacing: 0.22em;
-}
-
-.panel-board {
-  display: grid;
-  height: 77%;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  margin-top: 0.9rem;
-}
-
-.panel-column {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.42rem;
-  border: 1px solid #28282b;
-  background: #161619;
-}
-
-.panel-column i {
-  display: block;
-  height: 25%;
-  border: 1px solid #353539;
-  background: linear-gradient(160deg, #242428, #17171a);
-}
-
-.panel-column.active-column i:first-child {
-  border-color: rgb(204 255 0 / 38%);
-  background: linear-gradient(140deg, rgb(204 255 0 / 17%), #17171a);
-}
-
-.graphic-cross {
+.layer-label > span {
   position: absolute;
-  color: var(--color-acid);
-  font: 400 1.3rem/1 var(--font-mono);
+  bottom: calc(100% + 7px);
+  left: 14px;
 }
 
-.cross-one {
-  top: 8%;
-  left: 17%;
-}
-
-.cross-two {
-  right: 2%;
-  bottom: 20%;
-}
-
-.graphic-index {
+.layer-label > i {
   position: absolute;
-  bottom: 5%;
-  left: 15%;
-  color: #7d7d84;
-  font-size: 0.53rem;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--color-acid);
+  transform: scaleX(var(--label-x));
+  transform-origin: left;
 }
 
-.artifact-label {
-  position: absolute;
-  right: 20px;
-  bottom: 17px;
-  color: var(--color-muted);
-  font-size: 0.55rem;
+.layer-label-1 {
+  --label-x: 0.169;
+  --label-y: 32.2%;
+}
+
+.layer-label-2 {
+  --label-x: 0.185;
+  --label-y: 49.4%;
+}
+
+.layer-label-3 {
+  --label-x: 0.199;
+  --label-y: 65.1%;
 }
 
 .hero-visual-meta {
@@ -1708,9 +1602,6 @@
     --page-gutter: clamp(5.5rem, 8vw, 9rem);
   }
 
-  .hero-artifact-slot {
-    min-height: 590px;
-  }
 }
 
 @media (max-width: 1050px) {
@@ -1781,10 +1672,6 @@
 
   .hero-description {
     max-width: 560px;
-  }
-
-  .hero-artifact-slot {
-    min-height: clamp(330px, 88vw, 500px);
   }
 
   .hero-artifact-column {
@@ -1930,27 +1817,6 @@
 
   .hero-actions .button {
     width: 100%;
-  }
-
-  .hero-artifact-slot {
-    min-height: 320px;
-  }
-
-  .panel-front {
-    padding: 0.7rem;
-  }
-
-  .panel-board {
-    gap: 0.3rem;
-    margin-top: 0.65rem;
-  }
-
-  .panel-column {
-    padding: 0.3rem;
-  }
-
-  .panel-back {
-    padding: 0.7rem;
   }
 
   .section-title {

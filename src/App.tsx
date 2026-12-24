@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { portfolioContent, type Language } from './data/portfolioContent'
 import { initialShaderControls, type ShaderControls } from './data/shaderControls'
-import { SceneCanvasLoader } from './components/canvas/SceneCanvasLoader'
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import { Navbar } from './components/layout/Navbar'
 import { AboutCapabilities } from './components/sections/AboutCapabilities'
@@ -21,8 +20,6 @@ function getInitialLanguage(): Language {
 function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage)
   const [shaderControls, setShaderControls] = useState(initialShaderControls)
-  const heroTargetRef = useRef<HTMLDivElement>(null)
-  const casePreviewRef = useRef<HTMLDivElement>(null)
   const content = portfolioContent[language]
   const updateShaderControls = (changes: Partial<ShaderControls>) => {
     setShaderControls((current) => ({ ...current, ...changes }))
@@ -45,9 +42,9 @@ function App() {
           onLanguageChange={setLanguage}
         />
         <main id="main-content">
-          <HeroSection name={content.name} content={content.hero} canvasTargetRef={heroTargetRef} />
+          <HeroSection name={content.name} content={content.hero} />
           <AboutCapabilities content={content.about} />
-          <FlagshipCaseSection content={content.caseStudy} canvasTargetRef={casePreviewRef} />
+          <FlagshipCaseSection content={content.caseStudy} />
           <EngineeringLabSection
             content={content.lab}
             controls={shaderControls}
@@ -56,11 +53,6 @@ function App() {
         </main>
         <ContactFooter name={content.name} content={content.contact} />
       </div>
-      <SceneCanvasLoader
-        heroTargetRef={heroTargetRef}
-        casePreviewRef={casePreviewRef}
-        controls={shaderControls}
-      />
     </SmoothScroll>
   )
 }
