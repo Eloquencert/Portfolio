@@ -25,13 +25,13 @@ export function HeroSection({ name, content }: HeroSectionProps) {
     const context = gsap.context(() => {
       gsap.fromTo(
         headline.querySelectorAll('.hero-title-line'),
-        { yPercent: 110, rotate: 2, autoAlpha: 0 },
-        { yPercent: 0, rotate: 0, autoAlpha: 1, duration: 0.9, stagger: 0.12, ease: 'power4.out', delay: 0.12 },
+        { yPercent: 110, rotate: 2, opacity: 0 },
+        { yPercent: 0, rotate: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power4.out', delay: 0.12 },
       )
       gsap.fromTo(
         section.querySelectorAll('[data-hero-reveal]'),
-        { y: 18, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.09, ease: 'power3.out', delay: 0.35 },
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.7, stagger: 0.09, ease: 'power3.out', delay: 0.35 },
       )
     }, section)
 

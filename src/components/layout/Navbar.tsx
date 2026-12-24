@@ -25,6 +25,7 @@ export function Navbar({ name, content, language, onLanguageChange }: NavbarProp
   return (
     <>
       <header className="site-header">
+        <a className="skip-link" href="#main-content">{content.skipToContent} <ArrowUpRight size={14} aria-hidden="true" /></a>
         <div className="header-inner">
           <a className="wordmark" href="#top" aria-label={`${name} — ${content.homeLabel}`}>
             <span className="wordmark-mark">D</span>
@@ -59,7 +60,6 @@ export function Navbar({ name, content, language, onLanguageChange }: NavbarProp
             />
           </div>
         </div>
-        <a className="skip-link" href="#main-content">{content.skipToContent} <ArrowUpRight size={14} /></a>
       </header>
       <div className="header-marquee-strip" aria-hidden="true">
         <div className="header-marquee">

@@ -36,7 +36,7 @@ function App() {
           language={language}
           onLanguageChange={setLanguage}
         />
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1}>
           <HeroSection name={content.name} content={content.hero} />
           <AboutCapabilities content={content.about} />
           <FlagshipCaseSection content={content.caseStudy} />

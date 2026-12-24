@@ -15,9 +15,10 @@ export function useSectionReveal<T extends HTMLElement>() {
       const items = section.querySelectorAll<HTMLElement>('[data-reveal]')
       gsap.fromTo(
         items,
-        { autoAlpha: 0, y: 24 },
+        // Opacity only: visibility would take unrevealed links out of the Tab order.
+        { opacity: 0, y: 24 },
         {
-          autoAlpha: 1,
+          opacity: 1,
           y: 0,
           duration: 0.7,
           stagger: 0.12,
