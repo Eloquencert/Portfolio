@@ -15,7 +15,7 @@ const LANGUAGE_STORAGE_KEY = 'portfolio-language'
 
 function getInitialLanguage(): Language {
   const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
-  return savedLanguage === 'EN' ? 'EN' : 'UA'
+  return savedLanguage === 'UA' ? 'UA' : 'EN'
 }
 
 function App() {
@@ -31,18 +31,21 @@ function App() {
   useEffect(() => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
     document.documentElement.lang = language === 'UA' ? 'uk' : 'en'
-  }, [language])
+    document.title = content.meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', content.meta.description)
+  }, [content, language])
 
   return (
     <SmoothScroll>
       <div className="site-shell">
         <Navbar
+          name={content.name}
           content={content.navigation}
           language={language}
           onLanguageChange={setLanguage}
         />
         <main id="main-content">
-          <HeroSection content={content.hero} canvasTargetRef={heroTargetRef} />
+          <HeroSection name={content.name} content={content.hero} canvasTargetRef={heroTargetRef} />
           <AboutCapabilities content={content.about} />
           <FlagshipCaseSection content={content.caseStudy} canvasTargetRef={casePreviewRef} />
           <EngineeringLabSection
@@ -51,7 +54,7 @@ function App() {
             onControlsChange={updateShaderControls}
           />
         </main>
-        <ContactFooter content={content.contact} />
+        <ContactFooter name={content.name} content={content.contact} />
       </div>
       <SceneCanvasLoader
         heroTargetRef={heroTargetRef}

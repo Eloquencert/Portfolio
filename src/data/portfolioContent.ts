@@ -8,6 +8,11 @@ export interface Capability {
 }
 
 export interface PortfolioContent {
+  name: string
+  meta: {
+    title: string
+    description: string
+  }
   navigation: {
     homeLabel: string
     skipToContent: string
@@ -102,6 +107,12 @@ export interface PortfolioContent {
 
 export const portfolioContent: Record<Language, PortfolioContent> = {
   UA: {
+    name: 'Даниіл Жуковський',
+    meta: {
+      title: 'Даниіл Жуковський — Fullstack Engineer',
+      description:
+        'Даниіл Жуковський, fullstack-розробник: цифрові продукти від архітектури даних і API до інтерфейсу. Кейс Delox — kanban-простір для команд.',
+    },
     navigation: {
       homeLabel: 'На головну',
       skipToContent: 'До основного вмісту',
@@ -232,6 +243,12 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
     },
   },
   EN: {
+    name: 'Danyil Zhukovskyi',
+    meta: {
+      title: 'Danyil Zhukovskyi — Fullstack Engineer',
+      description:
+        'Danyil Zhukovskyi, fullstack engineer: digital products from data architecture and APIs to the interface. Case study: Delox, a Kanban workspace for teams.',
+    },
     navigation: {
       homeLabel: 'Back to home',
       skipToContent: 'Skip to content',

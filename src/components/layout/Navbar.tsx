@@ -3,6 +3,7 @@ import type { Language } from '../../data/portfolioContent'
 import { ScrambleText } from '../ui/ScrambleText'
 
 interface NavbarProps {
+  name: string
   content: {
     homeLabel: string
     skipToContent: string
@@ -18,13 +19,13 @@ interface NavbarProps {
   onLanguageChange: (language: Language) => void
 }
 
-export function Navbar({ content, language, onLanguageChange }: NavbarProps) {
+export function Navbar({ name, content, language, onLanguageChange }: NavbarProps) {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="wordmark" href="#top" aria-label={content.homeLabel}>
+        <a className="wordmark" href="#top" aria-label={`${name} — ${content.homeLabel}`}>
           <span className="wordmark-mark">D</span>
-          <span>DEV / 001</span>
+          <span>{name}</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#about"><ScrambleText>{content.about}</ScrambleText></a>

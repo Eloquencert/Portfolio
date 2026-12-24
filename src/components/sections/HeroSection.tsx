@@ -4,13 +4,15 @@ import type { RefObject } from 'react'
 import gsap from 'gsap'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { ScrambleText } from '../ui/ScrambleText'
+import { SocialLinks } from '../ui/SocialLinks'
 
 interface HeroSectionProps {
+  name: string
   content: PortfolioContent['hero']
   canvasTargetRef: RefObject<HTMLDivElement | null>
 }
 
-export function HeroSection({ content, canvasTargetRef }: HeroSectionProps) {
+export function HeroSection({ name, content, canvasTargetRef }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const headlineRef = useRef<HTMLHeadingElement>(null)
 
@@ -39,6 +41,7 @@ export function HeroSection({ content, canvasTargetRef }: HeroSectionProps) {
     <section className="hero-section grid-bg" id="top" ref={sectionRef} aria-labelledby="hero-title">
       <div className="hero-layout page-container">
         <div className="hero-copy">
+          <p className="hero-name" data-hero-reveal>{name}</p>
           <p className="eyebrow hero-eyebrow" data-hero-reveal>
             <span className="eyebrow-mark">✳</span>{content.eyebrow}
           </p>
@@ -59,9 +62,12 @@ export function HeroSection({ content, canvasTargetRef }: HeroSectionProps) {
               <ScrambleText>{content.secondaryAction}</ScrambleText>
             </a>
           </div>
-          <p className="hero-location mono-label" data-hero-reveal>
-            <span className="status-dot" />{content.location}
-          </p>
+          <div className="hero-meta" data-hero-reveal>
+            <p className="hero-location mono-label">
+              <span className="status-dot" />{content.location}
+            </p>
+            <SocialLinks />
+          </div>
         </div>
 
         <div className="hero-artifact-column" data-hero-reveal>

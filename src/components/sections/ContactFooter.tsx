@@ -3,14 +3,16 @@ import { CONTACT_EMAIL } from '../../data/contacts'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { useSectionReveal } from '../../hooks/useSectionReveal'
 import { ScrambleText } from '../ui/ScrambleText'
+import { SocialLinks } from '../ui/SocialLinks'
 
 interface ContactFooterProps {
+  name: string
   content: PortfolioContent['contact']
 }
 
 const CURRENT_YEAR = new Date().getFullYear()
 
-export function ContactFooter({ content }: ContactFooterProps) {
+export function ContactFooter({ name, content }: ContactFooterProps) {
   const sectionRef = useSectionReveal<HTMLElement>()
 
   return (
@@ -26,6 +28,7 @@ export function ContactFooter({ content }: ContactFooterProps) {
                 <ScrambleText>{content.action}</ScrambleText><ArrowUpRight size={18} aria-hidden="true" />
               </a>
               <span className="contact-email">{CONTACT_EMAIL}</span>
+              <SocialLinks />
             </div>
           </div>
           <p className="contact-availability mono-label" data-reveal>
@@ -35,7 +38,7 @@ export function ContactFooter({ content }: ContactFooterProps) {
       </div>
       <div className="footer-bottom page-container">
         <a className="wordmark" href="#top">
-          <span className="wordmark-mark">D</span><span>DEV / 001</span>
+          <span className="wordmark-mark">D</span><span>{name}</span>
         </a>
         <span className="footer-note mono-label">{content.footerNote}</span>
         <a className="back-to-top mono-label" href="#top">{content.backToTop}</a>
