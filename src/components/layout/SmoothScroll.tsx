@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
+import { registerLenis } from '../../hooks/scrollLock'
 import { scrollState } from '../../hooks/scrollState'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -26,6 +27,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     }
     const tick = (time: number) => lenis.raf(time * 1000)
 
+    registerLenis(lenis)
     lenis.on('scroll', updateScrollState)
     gsap.ticker.add(tick)
     gsap.ticker.lagSmoothing(0)
@@ -33,6 +35,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     return () => {
       lenis.off('scroll', updateScrollState)
       gsap.ticker.remove(tick)
+      registerLenis(null)
       lenis.destroy()
       scrollState.velocity = 0
     }

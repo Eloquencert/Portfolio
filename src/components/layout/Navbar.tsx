@@ -1,62 +1,76 @@
-import { ArrowUpRight, Menu } from 'lucide-react'
-import type { Language } from '../../data/portfolioContent'
+import { ArrowUpRight } from 'lucide-react'
+import type { Language, PortfolioContent } from '../../data/portfolioContent'
+import { usePageProgress } from '../../hooks/usePageProgress'
 import { ScrambleText } from '../ui/ScrambleText'
+import { MobileMenu } from './MobileMenu'
+import { getNavSections, SECTION_IDS } from './navSections'
+import { SectionRail } from './SectionRail'
 
 interface NavbarProps {
   name: string
-  content: {
-    homeLabel: string
-    skipToContent: string
-    marquee: string
-    about: string
-    work: string
-    lab: string
-    contact: string
-    availability: string
-    resume: string
-  }
+  content: PortfolioContent['navigation']
   language: Language
   onLanguageChange: (language: Language) => void
 }
 
 export function Navbar({ name, content, language, onLanguageChange }: NavbarProps) {
+  const { activeIndex, isCompact, progressRef } = usePageProgress(SECTION_IDS)
+  const sections = getNavSections(content)
+  const languageAriaLabel = `Switch language to ${language === 'UA' ? 'English' : 'Ukrainian'}`
+  const toggleLanguage = () => onLanguageChange(language === 'UA' ? 'EN' : 'UA')
+
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <a className="wordmark" href="#top" aria-label={`${name} — ${content.homeLabel}`}>
-          <span className="wordmark-mark">D</span>
-          <span>{name}</span>
-        </a>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#about"><ScrambleText>{content.about}</ScrambleText></a>
-          <a href="#work"><ScrambleText>{content.work}</ScrambleText></a>
-          <a href="#lab"><ScrambleText>{content.lab}</ScrambleText></a>
-          <a href="#contact"><ScrambleText>{content.contact}</ScrambleText></a>
-        </nav>
-        <div className="header-actions">
-          <span className="availability-indicator">
-            <span className="status-dot" />
-            <span>{content.availability}</span>
-          </span>
-          <button
-            className="language-toggle"
-            type="button"
-            aria-label={`Switch language to ${language === 'UA' ? 'English' : 'Ukrainian'}`}
-            onClick={() => onLanguageChange(language === 'UA' ? 'EN' : 'UA')}
-          >
-            {content.resume}
-          </button>
-          <a className="mobile-menu-link" href="#contact" aria-label={content.contact}>
-            <Menu size={20} aria-hidden="true" />
+    <>
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="wordmark" href="#top" aria-label={`${name} — ${content.homeLabel}`}>
+            <span className="wordmark-mark">D</span>
+            <span>{name}</span>
           </a>
+          <nav className="desktop-nav" aria-label={content.mainNavLabel}>
+            {sections.slice(1).map((section) => (
+              <a href={`#${section.id}`} key={section.id}><ScrambleText>{section.label}</ScrambleText></a>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <span className="availability-indicator">
+              <span className="status-dot" />
+              <span>{content.availability}</span>
+            </span>
+            <button
+              className="language-toggle"
+              type="button"
+              aria-label={languageAriaLabel}
+              onClick={toggleLanguage}
+            >
+              {content.languageLabel}
+            </button>
+            <MobileMenu
+              name={name}
+              sections={sections.slice(1)}
+              activeId={sections[activeIndex].id}
+              menuLabel={content.menuLabel}
+              languageLabel={content.languageLabel}
+              languageAriaLabel={languageAriaLabel}
+              onLanguageToggle={toggleLanguage}
+            />
+          </div>
+        </div>
+        <a className="skip-link" href="#main-content">{content.skipToContent} <ArrowUpRight size={14} /></a>
+      </header>
+      <div className="header-marquee-strip" aria-hidden="true">
+        <div className="header-marquee">
+          <span>{content.marquee}&nbsp; / &nbsp;</span>
+          <span>{content.marquee}&nbsp; / &nbsp;</span>
         </div>
       </div>
-      <div className="header-rule" />
-      <div className="header-marquee" aria-hidden="true">
-        <span>{content.marquee}&nbsp; / &nbsp;</span>
-        <span>{content.marquee}&nbsp; / &nbsp;</span>
-      </div>
-      <a className="skip-link" href="#main-content">{content.skipToContent} <ArrowUpRight size={14} /></a>
-    </header>
+      <SectionRail
+        sections={sections}
+        activeIndex={activeIndex}
+        isVisible={isCompact}
+        label={content.railLabel}
+        progressRef={progressRef}
+      />
+    </>
   )
 }

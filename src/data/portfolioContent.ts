@@ -22,7 +22,11 @@ export interface PortfolioContent {
     lab: string
     contact: string
     availability: string
-    resume: string
+    languageLabel: string
+    start: string
+    menuLabel: string
+    mainNavLabel: string
+    railLabel: string
   }
   hero: {
     eyebrow: string
@@ -122,7 +126,11 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       lab: 'Мікролаб',
       contact: 'Контакт',
       availability: 'ВІДКРИТИЙ ДО ПРОЄКТІВ',
-      resume: 'UA / EN',
+      languageLabel: 'UA / EN',
+      start: 'Початок',
+      menuLabel: 'Меню',
+      mainNavLabel: 'Основна навігація',
+      railLabel: 'Розділи сторінки',
     },
     hero: {
       eyebrow: 'FULLSTACK ENGINEER · PRODUCT-MINDED',
@@ -258,7 +266,11 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       lab: 'Micro-lab',
       contact: 'Contact',
       availability: 'OPEN TO PROJECTS',
-      resume: 'EN / UA',
+      languageLabel: 'EN / UA',
+      start: 'Start',
+      menuLabel: 'Menu',
+      mainNavLabel: 'Main navigation',
+      railLabel: 'Page sections',
     },
     hero: {
       eyebrow: 'FULLSTACK ENGINEER · PRODUCT-MINDED',
