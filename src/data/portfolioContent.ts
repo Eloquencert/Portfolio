@@ -52,52 +52,38 @@ export interface PortfolioContent {
     eyebrow: string
     title: string
     summary: string
+    screenshotAlt: string
     description: string
     challengeLabel: string
     challenge: string
     approachLabel: string
     approach: string
-    features: string[]
-    metrics: { value: string; label: string }[]
+    architectureLabel: string
+    architecture: { title: string; text: string }[]
     stackLabel: string
     stack: string[]
-    previewLabel: string
-    previewTitle: string
-    previewColumns: string[]
-    previewTasks: string[]
-    featuresLabel: string
-    taskPrefix: string
-    normalPriority: string
-    highPriority: string
-    shippedLabel: string
     action: string
   }
   lab: {
     eyebrow: string
     title: string
     description: string
-    controlLabel: string
-    intensityLabel: string
-    waveSpeedLabel: string
-    rgbShiftLabel: string
-    rangeEnds: {
-      intensityLow: string
-      intensityHigh: string
-      speedLow: string
-      speedHigh: string
-      rgbLow: string
-      rgbHigh: string
+    demo: {
+      boardTitle: string
+      dragHint: string
+      tasks: string[]
+      moveUp: string
+      moveDown: string
+      failLabel: string
+      resetLabel: string
+      requestTitle: string
+      tableTitle: string
+      idle: string
+      pending: string
+      /** Placeholders: {task}, {key}, {rows}. */
+      saved: string
+      failed: string
     }
-    motionLabel: string
-    previewLabel: string
-    previewTitle: string
-    previewBody: string
-    status: string
-    enabled: string
-    paused: string
-    interactionLabel: string
-    activeResponseLabel: string
-    frameRate: string
   }
   contact: {
     eyebrow: string
@@ -150,96 +136,94 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       eyebrow: '01 / ПІДХІД ТА ІНСТРУМЕНТИ',
       title: 'ПОВНИЙ ЦИКЛ. ЖОДНИХ СЛІПИХ ЗОН.',
       description:
-        'Поєдную інженерну дисципліну з уважністю до досвіду користувача. Рішення починаються з потреб продукту, а не з модного стеку.',
+        'Веду функцію цілком: від таблиці в базі до останнього стану інтерфейсу. Кожен пункт нижче можна перевірити на цьому сайті або в коді Delox.',
       capabilities: [
         {
           title: 'Fullstack архітектура',
           description:
-            'Моделюю домен, API та дані так, щоб функціональність залишалась зрозумілою і могла зростати разом із продуктом.',
+            'Схему бази, API і стан клієнта проєктую як одну систему. У Delox перенесена картка проходить шлях від Zustand до транзакції Laravel, а решта команди одразу бачить зміну через WebSocket.',
           number: '01',
-          tags: ['TypeScript', 'Node.js', 'API'],
+          tags: ['Laravel', 'PostgreSQL', 'WebSocket'],
         },
         {
           title: 'UI/UX інженерія',
           description:
-            'Перетворюю сценарії користувачів на доступні інтерфейси, послідовні дизайн-системи та чіткі стани взаємодії.',
+            'Продумую не лише основний екран, а й помилки, фокус клавіатури та режим без анімацій. Меню цього сайту й демо нижче працюють без миші.',
           number: '02',
-          tags: ['React', 'Design systems', 'A11y'],
+          tags: ['React', 'Figma', 'A11y'],
         },
         {
           title: 'Продуктова якість',
           description:
-            'Оптимізую швидкодію, типобезпеку та підтримуваність, щоб команда могла впевнено постачати зміни.',
+            'Готуюся до збоїв заздалегідь. Якщо запит у Delox не вдався, дошка повертається до попереднього стану, а цей сайт читається навіть без WebGL.',
           number: '03',
-          tags: ['Performance', 'Testing', 'DX'],
+          tags: ['TypeScript', 'Error handling', 'Performance'],
         },
       ],
       stackLabel: 'ІНСТРУМЕНТАРІЙ',
-      stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Figma', 'GSAP'],
+      stack: ['PHP (Laravel)', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Figma', 'Docker', 'WordPress'],
     },
     caseStudy: {
       eyebrow: '02 / FLAGSHIP CASE STUDY',
       title: 'DELOX — РОБОЧИЙ ПРОСТІР ДЛЯ КОМАНДИ',
       summary: 'Від хаотичних списків — до прозорого потоку роботи.',
+      screenshotAlt:
+        'Дошка проєкту в Delox: колонки Backlog, In Progress, In Review і Done з картками задач, пріоритетами, строками та виконавцями',
       description:
-        'Delox — концепт командного робочого простору з kanban-дошкою, проєктами та ролями. Я сфокусувався на наскрізному сценарії: зрозуміла структура даних, швидкі взаємодії та інтерфейс, який не заважає роботі.',
+        'Delox — kanban-простір для команд, що працює в реальному часі: проєкти, задачі, коментарі, чат, сповіщення та історія дій, англійською й українською.',
       challengeLabel: 'ЗАДАЧА',
       challenge:
-        'Зробити складну командну роботу видимою: хто відповідає за задачу, що блокує рух і де команда втрачає контекст.',
+        'Зробити командну роботу видимою: хто відповідає за задачу, що блокує рух і де команда втрачає контекст.',
       approachLabel: 'РІШЕННЯ',
       approach:
-        'Розділити простір на проєкти, дошки й картки з чіткими статусами, власниками та строками; ключові дії залишити поруч із контентом.',
-      features: [
-        'Kanban-потік із перетягуванням карток між статусами',
-        'Проєктні простори, учасники та контроль доступу за ролями',
-        'Деталі задачі: виконавець, пріоритет, строк і контекст',
-        'Адаптивний інтерфейс для широкого екрана й мобільних пристроїв',
+        'Розділити простір на проєкти, дошки й картки зі статусами, виконавцями та строками, а ключові дії залишити поруч із контентом.',
+      architectureLabel: 'АРХІТЕКТУРНИЙ ФОКУС',
+      architecture: [
+        {
+          title: 'Порядок в одному рядку',
+          text: 'Колонки й задачі зберігають рядкові ключі позицій замість цілих чисел. Для перенесеної картки обчислюється ключ між сусідами, тож решту списку ніколи не перенумеровують.',
+        },
+        {
+          title: 'Безпечні одночасні переміщення',
+          text: 'Клієнт надсилає ID сусідів, а не позиції. Сервер у транзакції блокує цільову колонку й задачу, а потім сам читає актуальні позиції.',
+        },
+        {
+          title: 'Оптимістична дошка',
+          text: 'Zustand одразу переміщує картку, а потім надсилає запит. Якщо він не вдався, дошка повертається до попереднього знімка й показує помилку.',
+        },
+        {
+          title: 'Спільна робота наживо',
+          text: 'Laravel Reverb транслює зміни дошки приватними каналами проєктів. Підписатися можуть лише учасники простору, а відправник не отримує власну подію.',
+        },
+        {
+          title: 'Доступ за ролями',
+          text: 'Laravel Policies захищають зміни на дошці: власники й адміністратори керують задачами, учасники можуть переглядати й коментувати.',
+        },
       ],
-      metrics: [
-        { value: '01', label: 'ЄДИНИЙ РОБОЧИЙ ПРОСТІР' },
-        { value: '04', label: 'СТАНИ ЗАДАЧІ' },
-        { value: '03', label: 'РІВНІ КОНТЕКСТУ' },
-      ],
-      stackLabel: 'АРХІТЕКТУРНИЙ ФОКУС',
-      stack: ['React', 'TypeScript', 'REST API', 'PostgreSQL', 'RBAC', 'Responsive UI'],
-      previewLabel: 'DELOX / ПРОЄКТНИЙ ПРОСТІР',
-      previewTitle: 'Маркетинг сайту',
-      previewColumns: ['ДО ВИКОНАННЯ', 'У РОБОТІ', 'ГОТОВО'],
-      previewTasks: ['Підготувати структуру сторінки', 'Узгодити візуальний напрям', 'Описати аудиторії'],
-      featuresLabel: 'КЛЮЧОВІ МОЖЛИВОСТІ',
-      taskPrefix: 'ЗАДАЧА',
-      normalPriority: 'ЗВИЧАЙНИЙ',
-      highPriority: 'ВИСОКИЙ',
-      shippedLabel: 'ВИКОНАНО',
+      stackLabel: 'СТЕК',
+      stack: ['Laravel 13', 'Octane', 'Reverb', 'PostgreSQL', 'Inertia', 'React', 'TypeScript', 'Zustand', 'dnd-kit', 'Tailwind CSS 4', 'Docker'],
       action: 'КОД DELOX НА GITHUB',
     },
     lab: {
       eyebrow: '03 / INTERACTIVE MICRO-LAB',
-      title: 'ІНТЕРФЕЙС — ЦЕ ТАКОЖ ІНСТРУМЕНТ.',
+      title: 'ПЕРЕМІСТИ КАРТКУ. ЗМІНИТЬСЯ ОДИН РЯДОК.',
       description:
-        'Невелике поле для експериментів із рухом і реакцією інтерфейсу. Зміни параметри — побачиш, як мікровзаємодія впливає на відчуття продукту.',
-      controlLabel: 'ПАРАМЕТРИ ВЗАЄМОДІЇ',
-      intensityLabel: 'ДИСТОРСІЯ',
-      waveSpeedLabel: 'ШВИДКІСТЬ ХВИЛІ',
-      rgbShiftLabel: 'ЗСУВ RGB',
-      rangeEnds: {
-        intensityLow: 'ЛЕГКО',
-        intensityHigh: 'ВИРАЗНО',
-        speedLow: 'ПОВІЛЬНО',
-        speedHigh: 'ШВИДКО',
-        rgbLow: 'НЕМАЄ',
-        rgbHigh: 'СИЛЬНО',
+        'Так працює порядок задач у Delox: новий ключ отримує лише переміщена картка. Алгоритм ключів перенесено з коду Delox, відповідь сервера тут імітується.',
+      demo: {
+        boardTitle: 'Дошка',
+        dragHint: 'Перетягни або натисни стрілку',
+        tasks: ['Створити Readme.md', 'Структура сторінки', 'Візуальний напрям', 'Описати аудиторії', 'Запустити сайт'],
+        moveUp: 'Перемістити вище',
+        moveDown: 'Перемістити нижче',
+        failLabel: 'Сервер відхиляє запит',
+        resetLabel: 'Скинути',
+        requestTitle: 'Запит',
+        tableTitle: 'Таблиця tasks у базі даних',
+        idle: 'Перемісти будь-яку картку, щоб надіслати запит.',
+        pending: 'Картка вже на новому місці. Чекаємо на відповідь сервера…',
+        saved: 'Збережено. Змінено 1 рядок: {task} тепер має ключ {key}. З порядком на цілих числах змінилося б рядків: {rows}.',
+        failed: 'Запит відхилено. Дошка повернулася до попереднього порядку, у базі нічого не змінилося.',
       },
-      motionLabel: 'РУХ',
-      previewLabel: 'LIVE PREVIEW / 001',
-      previewTitle: 'Менше тертя. Більше потоку.',
-      previewBody: 'Спробуй керувати ефектом — інтерфейс реагує на твої налаштування.',
-      status: 'СИСТЕМА ГОТОВА',
-      enabled: 'УВІМКНЕНО',
-      paused: 'ПАУЗА',
-      interactionLabel: 'ВЗАЄМОДІЯ',
-      activeResponseLabel: 'РЕАКЦІЯ НА НАВЕДЕННЯ / АКТИВНА',
-      frameRate: '60 КАДРІВ/С',
     },
     contact: {
       eyebrow: '04 / НАСТУПНИЙ КРОК',
@@ -291,96 +275,94 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       eyebrow: '01 / APPROACH & TOOLKIT',
       title: 'END TO END. NO BLIND SPOTS.',
       description:
-        'I pair engineering discipline with care for the user experience. Solutions start with product needs, not a fashionable stack.',
+        'I take a feature all the way, from the database table to the last interface state. You can check every point below on this site or in the Delox code.',
       capabilities: [
         {
           title: 'Fullstack architecture',
           description:
-            'I model domains, APIs, and data so functionality stays understandable and can grow with the product.',
+            'I design the schema, the API and the client state as one system. In Delox, a dropped card goes from Zustand to a Laravel transaction, and the rest of the team sees it over WebSockets.',
           number: '01',
-          tags: ['TypeScript', 'Node.js', 'API'],
+          tags: ['Laravel', 'PostgreSQL', 'WebSockets'],
         },
         {
           title: 'UI/UX engineering',
           description:
-            'I turn user journeys into accessible interfaces, consistent design systems, and clear interaction states.',
+            'I design for errors, keyboard focus and reduced motion, not only for the main screen. The menu on this site and the demo below work without a mouse.',
           number: '02',
-          tags: ['React', 'Design systems', 'A11y'],
+          tags: ['React', 'Figma', 'A11y'],
         },
         {
           title: 'Product quality',
           description:
-            'I optimize performance, type safety, and maintainability so teams can ship changes with confidence.',
+            'I plan for failure up front. When a request fails in Delox, the board returns to its previous state, and this site stays readable even without WebGL.',
           number: '03',
-          tags: ['Performance', 'Testing', 'DX'],
+          tags: ['TypeScript', 'Error handling', 'Performance'],
         },
       ],
       stackLabel: 'TOOLKIT',
-      stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Figma', 'GSAP'],
+      stack: ['PHP (Laravel)', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Figma', 'Docker', 'WordPress'],
     },
     caseStudy: {
       eyebrow: '02 / FLAGSHIP CASE STUDY',
       title: 'DELOX — A WORKSPACE FOR TEAMS',
       summary: 'From scattered lists to a visible flow of work.',
+      screenshotAlt:
+        'A project board in Delox: Backlog, In Progress, In Review and Done columns with task cards, priorities, due dates and assignees',
       description:
-        'Delox is a team workspace concept built around kanban boards, projects, and roles. I focused on the end-to-end workflow: coherent data structures, fast interactions, and an interface that stays out of the team’s way.',
+        'Delox is a real-time Kanban workspace for teams: projects, tasks, comments, chat, notifications and activity history, in English and Ukrainian.',
       challengeLabel: 'CHALLENGE',
       challenge:
-        'Make complex team work visible: who owns a task, what is blocking progress, and where the team is losing context.',
+        'Make team work visible: who owns a task, what is blocking progress, and where the team is losing context.',
       approachLabel: 'APPROACH',
       approach:
-        'Organize work into projects, boards, and cards with clear statuses, owners, and due dates; keep key actions close to the content.',
-      features: [
-        'Kanban flow with cards moved between workflow states',
-        'Project spaces, team members, and role-based access',
-        'Task details for owner, priority, due date, and context',
-        'Responsive interface for desktop and mobile workflows',
+        'Organize work into projects, boards and cards with statuses, assignees and due dates, and keep key actions close to the content.',
+      architectureLabel: 'ARCHITECTURE FOCUS',
+      architecture: [
+        {
+          title: 'One-row reordering',
+          text: 'Columns and tasks store sortable string positions instead of integer order. Dropping a card computes a key between its neighbours, so the rest of the list is never renumbered.',
+        },
+        {
+          title: 'Safe concurrent moves',
+          text: 'The client sends neighbour IDs, not positions. The server locks the target column and the task in a transaction, then reads the current positions itself.',
+        },
+        {
+          title: 'Optimistic board',
+          text: 'Zustand moves the card immediately, then sends the request. If it fails, the board returns to its previous snapshot and shows an error.',
+        },
+        {
+          title: 'Live collaboration',
+          text: 'Laravel Reverb broadcasts board changes over private project channels. Only workspace members can subscribe, and the sender is excluded from their own event.',
+        },
+        {
+          title: 'Role-based access',
+          text: 'Laravel Policies guard board changes: owners and admins manage tasks, members can view and comment.',
+        },
       ],
-      metrics: [
-        { value: '01', label: 'SHARED WORKSPACE' },
-        { value: '04', label: 'TASK STATES' },
-        { value: '03', label: 'LAYERS OF CONTEXT' },
-      ],
-      stackLabel: 'ARCHITECTURE FOCUS',
-      stack: ['React', 'TypeScript', 'REST API', 'PostgreSQL', 'RBAC', 'Responsive UI'],
-      previewLabel: 'DELOX / PROJECT SPACE',
-      previewTitle: 'Website marketing',
-      previewColumns: ['TO DO', 'IN PROGRESS', 'DONE'],
-      previewTasks: ['Draft page structure', 'Align visual direction', 'Describe audiences'],
-      featuresLabel: 'CORE CAPABILITIES',
-      taskPrefix: 'TASK',
-      normalPriority: 'NORMAL',
-      highPriority: 'HIGH',
-      shippedLabel: 'SHIPPED',
-      action: 'VIEW DELOX CODE ON GITHUB',
+      stackLabel: 'STACK',
+      stack: ['Laravel 13', 'Octane', 'Reverb', 'PostgreSQL', 'Inertia', 'React', 'TypeScript', 'Zustand', 'dnd-kit', 'Tailwind CSS 4', 'Docker'],
+      action: 'VIEW CODE ON GITHUB',
     },
     lab: {
       eyebrow: '03 / INTERACTIVE MICRO-LAB',
-      title: 'AN INTERFACE IS A TOOL, TOO.',
+      title: 'MOVE A CARD. ONE ROW CHANGES.',
       description:
-        'A small playground for motion and interface response. Adjust the controls to see how a micro-interaction changes the feel of a product.',
-      controlLabel: 'INTERACTION PARAMETERS',
-      intensityLabel: 'DISTORTION',
-      waveSpeedLabel: 'WAVE SPEED',
-      rgbShiftLabel: 'RGB SHIFT',
-      rangeEnds: {
-        intensityLow: 'SUBTLE',
-        intensityHigh: 'EXPRESSIVE',
-        speedLow: 'SLOW',
-        speedHigh: 'FAST',
-        rgbLow: 'NONE',
-        rgbHigh: 'STRONG',
+        'This is how task order works in Delox: only the moved card gets a new key. The key algorithm is ported from the Delox code, the server response here is simulated.',
+      demo: {
+        boardTitle: 'Board',
+        dragHint: 'Drag a card or press an arrow',
+        tasks: ['Create Readme.md', 'Draft page structure', 'Align visual direction', 'Describe audiences', 'Launch the site'],
+        moveUp: 'Move up',
+        moveDown: 'Move down',
+        failLabel: 'Server rejects the request',
+        resetLabel: 'Reset',
+        requestTitle: 'Request',
+        tableTitle: 'The tasks table in the database',
+        idle: 'Move any card to send a request.',
+        pending: 'The card has already moved. Waiting for the server…',
+        saved: 'Saved. 1 row changed: {task} now has the key {key}. Integer order would have changed {rows} rows.',
+        failed: 'Request rejected. The board returned to its previous order, and the database did not change.',
       },
-      motionLabel: 'MOTION',
-      previewLabel: 'LIVE PREVIEW / 001',
-      previewTitle: 'Less friction. More flow.',
-      previewBody: 'Try adjusting the effect — the interface responds to your settings.',
-      status: 'SYSTEM READY',
-      enabled: 'ENABLED',
-      paused: 'PAUSED',
-      interactionLabel: 'INTERACTION',
-      activeResponseLabel: 'HOVER RESPONSE / ACTIVE',
-      frameRate: '60 FPS',
     },
     contact: {
       eyebrow: '04 / NEXT STEP',

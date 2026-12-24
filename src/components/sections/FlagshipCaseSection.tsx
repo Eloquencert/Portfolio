@@ -1,4 +1,7 @@
-import { ArrowUpRight, Check, Circle } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
+import boardLarge from '../../assets/delox-board-1908.webp'
+import boardMedium from '../../assets/delox-board-954.webp'
+import boardMobile from '../../assets/delox-board-mobile.webp'
 import { DELOX_REPO_URL } from '../../data/contacts'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { useSectionReveal } from '../../hooks/useSectionReveal'
@@ -21,91 +24,59 @@ export function FlagshipCaseSection({ content }: FlagshipCaseSectionProps) {
               <h2 className="section-title" id="case-title">{content.title}</h2>
               <p className="case-summary">{content.summary}</p>
             </div>
-            <span className="case-stamp mono-label">CASE / 001<br />PRODUCT SYSTEM</span>
+            <a className="button button-primary case-code-link" href={DELOX_REPO_URL} target="_blank" rel="noreferrer">
+              <ScrambleText>{content.action}</ScrambleText><ArrowUpRight size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
-        <div
-          className="case-preview-stage"
-          data-reveal
-          aria-label={content.previewLabel}
-        >
-          <div className="preview-toolbar">
-            <span className="preview-brand"><span className="delox-mark">D</span> DELOX</span>
-            <span className="preview-breadcrumb mono-label">{content.previewLabel}</span>
-            <span className="preview-avatar mono-label">DS</span>
-          </div>
-          <div className="preview-content">
-            <div className="preview-project-heading">
-              <div>
-                <span className="mono-label">PROJECT / 04</span>
-                <h3>{content.previewTitle}</h3>
-              </div>
-            </div>
-            <div className="kanban-columns">
-              {content.previewColumns.map((column, index) => (
-                <div className="kanban-column" key={column}>
-                  <div className="kanban-column-heading">
-                    <span><Circle size={8} className={`column-dot dot-${index}`} />{column}</span>
-                    <span className="mono-label">0{index + 1}</span>
-                  </div>
-                  <article className="kanban-card">
-                    <span className="mono-label">{content.taskPrefix} / 0{index + 1}</span>
-                    <p>{content.previewTasks[index]}</p>
-                    <div className="kanban-card-footer">
-                      <span className="task-priority">{index === 1 ? content.highPriority : content.normalPriority}</span>
-                      <span className="task-avatar">{['AK', 'MK', 'DS'][index]}</span>
-                    </div>
-                  </article>
-                  {index === 2 && <div className="complete-chip"><Check size={11} /> {content.shippedLabel}</div>}
-                </div>
-              ))}
-            </div>
-          </div>
-          <span className="preview-corner mono-label">LIVE INTERFACE / FIG 01</span>
-        </div>
+        <picture className="case-screenshot" data-reveal>
+          {/* Phones get a crop of the board: the full window would be unreadable there. */}
+          <source media="(max-width: 600px)" srcSet={boardMobile} width={608} height={330} />
+          <img
+            src={boardLarge}
+            srcSet={`${boardMedium} 954w, ${boardLarge} 1908w`}
+            sizes="(min-width: 1600px) 1520px, 92vw"
+            width={1908}
+            height={1054}
+            alt={content.screenshotAlt}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
 
         <div className="case-details">
-          <div className="case-description" data-reveal>
-            <p className="case-intro">{content.description}</p>
-            <div className="case-problem-solution">
-              <div>
-                <span className="eyebrow mono-label">{content.challengeLabel}</span>
-                <p>{content.challenge}</p>
-              </div>
-              <div>
-                <span className="eyebrow mono-label">{content.approachLabel}</span>
-                <p>{content.approach}</p>
-              </div>
+          <p className="case-intro" data-reveal>{content.description}</p>
+          <div className="case-problem-solution" data-reveal>
+            <div>
+              <span className="eyebrow mono-label">{content.challengeLabel}</span>
+              <p>{content.challenge}</p>
             </div>
-          </div>
-          <div className="case-features" data-reveal>
-            <span className="eyebrow mono-label">{content.featuresLabel}</span>
-            <ul>
-              {content.features.map((feature) => (
-                <li key={feature}><Check size={15} aria-hidden="true" />{feature}</li>
-              ))}
-            </ul>
+            <div>
+              <span className="eyebrow mono-label">{content.approachLabel}</span>
+              <p>{content.approach}</p>
+            </div>
           </div>
         </div>
 
-        <div className="case-metrics" data-reveal>
-          {content.metrics.map((metric, index) => (
-            <div className="metric-item" key={metric.label}>
-              <span className="metric-value">{metric.value}<sup> / 0{index + 1}</sup></span>
-              <span className="mono-label">{metric.label}</span>
-            </div>
-          ))}
+        <div className="case-architecture">
+          <h3 className="case-architecture-title" data-reveal>{content.architectureLabel}</h3>
+          <dl>
+            {content.architecture.map(({ title, text }) => (
+              <div key={title} data-reveal>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+
         <div className="case-stack-row" data-reveal>
           <span className="eyebrow mono-label">{content.stackLabel}</span>
           <div className="tag-list">
             {content.stack.map((tag) => <span className="tag mono-label" key={tag}>{tag}</span>)}
           </div>
         </div>
-        <a className="case-more-link mono-label" href={DELOX_REPO_URL} target="_blank" rel="noreferrer" data-reveal>
-          <ScrambleText>{content.action}</ScrambleText><ArrowUpRight size={17} aria-hidden="true" />
-        </a>
       </div>
     </section>
   )

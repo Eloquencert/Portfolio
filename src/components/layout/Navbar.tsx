@@ -6,6 +6,9 @@ import { MobileMenu } from './MobileMenu'
 import { getNavSections, SECTION_IDS } from './navSections'
 import { SectionRail } from './SectionRail'
 
+// Two identical halves make the loop seamless; each is wider than a 4K screen.
+const MARQUEE_COPIES = 28
+
 interface NavbarProps {
   name: string
   content: PortfolioContent['navigation']
@@ -60,8 +63,7 @@ export function Navbar({ name, content, language, onLanguageChange }: NavbarProp
       </header>
       <div className="header-marquee-strip" aria-hidden="true">
         <div className="header-marquee">
-          <span>{content.marquee}&nbsp; / &nbsp;</span>
-          <span>{content.marquee}&nbsp; / &nbsp;</span>
+          {Array.from({ length: MARQUEE_COPIES }, (_, index) => <span key={index}>{content.marquee}</span>)}
         </div>
       </div>
       <SectionRail

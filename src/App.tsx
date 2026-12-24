@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { portfolioContent, type Language } from './data/portfolioContent'
-import { initialShaderControls, type ShaderControls } from './data/shaderControls'
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import { Navbar } from './components/layout/Navbar'
 import { AboutCapabilities } from './components/sections/AboutCapabilities'
@@ -19,11 +18,7 @@ function getInitialLanguage(): Language {
 
 function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage)
-  const [shaderControls, setShaderControls] = useState(initialShaderControls)
   const content = portfolioContent[language]
-  const updateShaderControls = (changes: Partial<ShaderControls>) => {
-    setShaderControls((current) => ({ ...current, ...changes }))
-  }
 
   useEffect(() => {
     window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
@@ -45,11 +40,7 @@ function App() {
           <HeroSection name={content.name} content={content.hero} />
           <AboutCapabilities content={content.about} />
           <FlagshipCaseSection content={content.caseStudy} />
-          <EngineeringLabSection
-            content={content.lab}
-            controls={shaderControls}
-            onControlsChange={updateShaderControls}
-          />
+          <EngineeringLabSection content={content.lab} />
         </main>
         <ContactFooter name={content.name} content={content.contact} />
       </div>

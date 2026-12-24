@@ -22,6 +22,8 @@ export function useSectionReveal<T extends HTMLElement>() {
           duration: 0.7,
           stagger: 0.12,
           ease: 'power3.out',
+          // An inline transform left behind would override the CSS :hover one.
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: section,
             start: 'top 82%',
