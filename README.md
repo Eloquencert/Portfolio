@@ -1,32 +1,38 @@
-# React + TypeScript + Vite
+# Danyil Zhukovskyi — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal site of a fullstack engineer, in English and Ukrainian. The main case study is
+[Delox](https://github.com/Eloquencert/DELOX), a Kanban workspace for teams.
 
-Currently, two official plugins are available:
+- **Hero:** a 3D model of a system's layers (UI, API, data). Phones and browsers without WebGL get a static image.
+- **Engineering Lab:** a working card-reorder demo. It uses fractional indexing ported from Delox, with an
+  optimistic update and a rollback when the simulated save fails.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+React 19, TypeScript, Vite, Tailwind CSS 4, Three.js with React Three Fiber, GSAP, Lenis.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run
 
-## Expanding the Oxlint configuration
+Requires Node.js 20.19+ or 22.12+.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build
+
+```bash
+npm run build    # type check and production build into dist/
+npm run preview  # serve the build locally
+npm run lint
+```
+
+Before publishing, set `VITE_SITE_URL` in `.env` to the site's real address, without a trailing slash.
+Link previews need it, because `og:image` only works with an absolute URL.
+
+## Where things are
+
+- `src/data/portfolioContent.ts`: all texts, in both languages
+- `src/data/contacts.ts`: email and profile links
+- `src/lib/fractionalIndex.ts`: the ordering algorithm behind the demo
