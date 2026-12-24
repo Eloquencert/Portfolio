@@ -8,8 +8,20 @@ const LayersScene = lazy(() =>
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 
+let isWebGLSupported: boolean | undefined
+
+/** Checked once, before Three.js is downloaded: without WebGL it would only log errors. */
+function supportsWebGL() {
+  if (isWebGLSupported === undefined) {
+    const context = document.createElement('canvas').getContext('webgl2')
+    isWebGLSupported = context !== null
+    context?.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+  return isWebGLSupported
+}
+
 function canRenderScene() {
-  return window.innerWidth >= 768 && (navigator.hardwareConcurrency || 8) > 4
+  return window.innerWidth >= 768 && (navigator.hardwareConcurrency || 8) > 4 && supportsWebGL()
 }
 
 interface HeroVisualProps {

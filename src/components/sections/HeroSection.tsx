@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import gsap from 'gsap'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { useHeroParallax } from '../../hooks/useHeroParallax'
@@ -77,7 +77,6 @@ export function HeroSection({ name, content }: HeroSectionProps) {
           <HeroVisual label={content.visualLabel} layers={content.visualLayers} />
           <div className="hero-visual-meta">
             <span className="mono-label">{content.visualCaption}</span>
-            <MoveUpRight size={17} aria-hidden="true" />
           </div>
           <div className="hero-tags">
             {content.visualTags.map((tag) => <span className="mono-label" key={tag}>{tag}</span>)}
@@ -86,7 +85,7 @@ export function HeroSection({ name, content }: HeroSectionProps) {
         </div>
       </div>
       <a className="scroll-cue mono-label" href="#about" data-hero-reveal>
-        <span>SCROLL TO EXPLORE</span><ArrowDown size={14} aria-hidden="true" />
+        <span>{content.scrollCue}</span><ArrowDown size={14} aria-hidden="true" />
       </a>
       <span className="hero-index mono-label" aria-hidden="true">48° 22&apos; 00.0&quot;N<br />31° 10&apos; 00.0&quot;E</span>
     </section>

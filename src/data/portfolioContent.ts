@@ -37,6 +37,7 @@ export interface PortfolioContent {
     location: string
     visualLabel: string
     visualCaption: string
+    scrollCue: string
     visualLayers: string[]
     visualTags: string[]
   }
@@ -129,6 +130,7 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       location: 'ПРАЦЮЮ ВІДДАЛЕНО · УКРАЇНА',
       visualLabel: 'Три шари продукту: інтерфейс, API і дані',
       visualCaption: 'ОДИН ПРОДУКТ, ТРИ ШАРИ',
+      scrollCue: 'ГОРТАЙ ДАЛІ',
       visualLayers: ['UI', 'API', 'ДАНІ'],
       visualTags: ['REACT', 'LARAVEL / NODE.JS', 'POSTGRESQL'],
     },
@@ -164,7 +166,7 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       stack: ['PHP (Laravel)', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'PostgreSQL', 'Figma', 'Docker', 'WordPress'],
     },
     caseStudy: {
-      eyebrow: '02 / FLAGSHIP CASE STUDY',
+      eyebrow: '02 / ГОЛОВНИЙ КЕЙС',
       title: 'DELOX — РОБОЧИЙ ПРОСТІР ДЛЯ КОМАНДИ',
       summary: 'Від хаотичних списків — до прозорого потоку роботи.',
       screenshotAlt:
@@ -205,7 +207,7 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       action: 'КОД DELOX НА GITHUB',
     },
     lab: {
-      eyebrow: '03 / INTERACTIVE MICRO-LAB',
+      eyebrow: '03 / ІНТЕРАКТИВНИЙ МІКРОЛАБ',
       title: 'ПЕРЕМІСТИ КАРТКУ. ЗМІНИТЬСЯ ОДИН РЯДОК.',
       description:
         'Так працює порядок задач у Delox: новий ключ отримує лише переміщена картка. Алгоритм ключів перенесено з коду Delox, відповідь сервера тут імітується.',
@@ -268,6 +270,7 @@ export const portfolioContent: Record<Language, PortfolioContent> = {
       location: 'WORKING REMOTELY · UKRAINE',
       visualLabel: 'Three layers of a product: interface, API and data',
       visualCaption: 'ONE PRODUCT, THREE LAYERS',
+      scrollCue: 'SCROLL TO EXPLORE',
       visualLayers: ['UI', 'API', 'DATA'],
       visualTags: ['REACT', 'LARAVEL / NODE.JS', 'POSTGRESQL'],
     },

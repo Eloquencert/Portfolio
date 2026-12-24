@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import type { PortfolioContent } from '../../data/portfolioContent'
 import { useSectionReveal } from '../../hooks/useSectionReveal'
 
@@ -25,7 +24,6 @@ export function AboutCapabilities({ content }: AboutCapabilitiesProps) {
             <article className="capability-card" data-reveal key={capability.number}>
               <div className="card-topline">
                 <span className="mono-label">[{capability.number}]</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
               </div>
               <h3>{capability.title}</h3>
               <p>{capability.description}</p>

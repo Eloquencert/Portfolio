@@ -755,10 +755,6 @@
   color: var(--color-muted);
 }
 
-.hero-visual-meta svg {
-  color: var(--color-acid);
-}
-
 .hero-tags {
   display: flex;
   flex-wrap: wrap;
@@ -773,6 +769,8 @@
 
 .scroll-cue,
 .hero-index {
+  /* Same edge as .page-container, which stops growing on wide screens. */
+  --content-edge: max(var(--page-gutter), (100% - var(--content-width)) / 2);
   position: absolute;
   bottom: 1.7rem;
   display: flex;
@@ -783,7 +781,7 @@
 }
 
 .scroll-cue {
-  left: var(--page-gutter);
+  left: var(--content-edge);
 }
 
 .scroll-cue svg {
@@ -791,7 +789,7 @@
 }
 
 .hero-index {
-  right: var(--page-gutter);
+  right: var(--content-edge);
   text-align: right;
   line-height: 1.7;
 }
@@ -866,16 +864,6 @@
   align-items: center;
   justify-content: space-between;
   color: var(--color-acid);
-}
-
-.card-topline svg {
-  color: #92929a;
-  transition: transform 180ms ease, color 180ms ease;
-}
-
-.capability-card:hover .card-topline svg {
-  color: var(--color-acid);
-  transform: translate(2px, -2px);
 }
 
 .capability-card h3 {
@@ -1458,6 +1446,24 @@
   .mobile-menu {
     display: block;
   }
+
+  /* Tap targets of at least 44px. The text itself stays where it was. */
+  .wordmark,
+  .language-toggle,
+  .scroll-cue,
+  .back-to-top {
+    min-height: 44px;
+  }
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .scroll-cue {
+    bottom: calc(1.7rem - 13px);
+  }
 }
 
 @media (max-width: 760px) {
@@ -1513,7 +1519,7 @@
   }
 
   .scroll-cue {
-    bottom: 1.2rem;
+    bottom: calc(1.2rem - 13px);
   }
 
   .hero-index {
